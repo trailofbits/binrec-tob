@@ -42,9 +42,8 @@ install-binrec: _install-dependencies _binrec-init build-all build-s2e-image bui
 _install-dependencies:
     sudo apt-get update
     sudo apt-get install -y bison cmake flex g++ g++-multilib gcc gcc-multilib git libglib2.0-dev liblua5.1-dev \
-        libsigc++-2.0-dev lua5.3 nasm nlohmann-json3-dev pkg-config subversion curl pipenv git-lfs doxygen graphviz \
-        binutils libc6-dbg:i386 \
-        python3.9-dev python3.9-venv # For s2e-env (and compatibility with Python 3.9 from Pipfile): http://s2e.systems/docs/s2e-env.html#id2
+        libsigc++-2.0-dev lua5.3 nasm nlohmann-json3-dev pkg-config subversion curl git-lfs doxygen graphviz \
+        binutils libc6-dbg:i386
 
     git lfs install
     "{{justdir}}/get_nvm.sh"
@@ -89,7 +88,7 @@ _s2e-build:
 # Builds/Re-builds BinRec. Use for rebuilding after modifying merge or lift components
 build-binrec:
     mkdir -p build
-    cd build && cmake .. && make -j4
+    cd build && cmake -DPython_EXECUTABLE="$(pipenv --py)" .. && make -j4
 
 # Cleans out a previous BinRec and s2e build, including s2e dependencies.
 clean-all: clean-binrec _clean-s2e

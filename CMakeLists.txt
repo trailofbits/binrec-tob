@@ -12,7 +12,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS True)
 
 #find_package(LLVM 14.0 REQUIRED CONFIG)
 include($ENV{S2E_PREFIX}/lib/cmake/llvm/LLVMConfig.cmake)
-find_package(Python 3.9 REQUIRED COMPONENTS Interpreter Development)
+find_package(Python 3.11 REQUIRED COMPONENTS Interpreter Development)
 find_package(Doxygen
              REQUIRED dot
              OPTIONAL_COMPONENTS mscgen dia)

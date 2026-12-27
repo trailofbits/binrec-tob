@@ -1,6 +1,7 @@
 """
 Binrec C API.
 """
+
 import sys
 
 from . import env  # isort:skip

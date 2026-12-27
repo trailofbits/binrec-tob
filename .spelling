@@ -42,7 +42,8 @@ rST
 sphinxcontrib.spelling
  - README.md
 14
-3.9
+3.11
+Pipenv
 s2e-env
 4bd6a45
 20.04.03

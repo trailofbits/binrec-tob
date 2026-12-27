@@ -7,22 +7,27 @@ on:
     branches:
       - 'main'
 
+permissions:
+  contents: read
+
+env:
+  PIPENV_VERSION: "2026.14.2"
+
 jobs:
   lint:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 1
+          persist-credentials: false
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: 3.9
+          python-version: "3.11"
 
       - name: 'Install tools'
         run: |
-          # Python virtual env management
-          pipx install pipenv
+          python -m pip install "pipenv==$PIPENV_VERSION"
           # just command runner https://github.com/casey/just#pre-built-binaries
           curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to "${HOME}/.local/bin"
           # nvm for spelling and markdown linting
@@ -47,21 +52,20 @@ jobs:
           just _lint-rst
 
   test:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 1
+          persist-credentials: false
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: 3.9
+          python-version: "3.11"
           cache: 'pipenv'
 
       - name: 'Install tools'
         run: |
-          # Python virtual env management
-          pipx install pipenv
+          python -m pip install "pipenv==$PIPENV_VERSION"
           # just command runner https://github.com/casey/just#pre-built-binaries
           curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to "${HOME}/.local/bin"
 
@@ -74,20 +78,22 @@ jobs:
           just _ci-unit-tests
 
   pip-audit:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 1
+          persist-credentials: false
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: 3.9
+          python-version: "3.11"
 
       - name: 'Generate requirements.txt'
         run: |
-          pipx run pipfile-requirements Pipfile.lock > requirements.txt
+          python -m pip install "pipenv==$PIPENV_VERSION"
+          pipenv verify
+          pipenv requirements --hash > requirements.txt
 
-      - uses: pypa/gh-action-pip-audit@v1.0.0
+      - uses: pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266  # v1.1.0
         with:
           inputs: requirements.txt
