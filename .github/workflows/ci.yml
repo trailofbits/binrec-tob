@@ -24,8 +24,8 @@ jobs:
 
       - name: 'Install tools'
         run: |
-          # Python virtual env management
-          pipx install pipenv
+          # Newer Pipenv and virtualenv releases dropped Python 3.9.
+          python -m pip install pipenv==2025.0.4 virtualenv==21.15.14
           # just command runner https://github.com/casey/just#pre-built-binaries
           curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to "${HOME}/.local/bin"
           # nvm for spelling and markdown linting
@@ -63,8 +63,8 @@ jobs:
 
       - name: 'Install tools'
         run: |
-          # Python virtual env management
-          pipx install pipenv
+          # Newer Pipenv and virtualenv releases dropped Python 3.9.
+          python -m pip install pipenv==2025.0.4 virtualenv==21.15.14
           # just command runner https://github.com/casey/just#pre-built-binaries
           curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to "${HOME}/.local/bin"
 
