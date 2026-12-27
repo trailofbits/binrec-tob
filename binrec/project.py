@@ -548,8 +548,7 @@ def new_project(
     # Update the configuration file to load our plugins and map in the input files
     # directory to the analysis VM
     with open(s2e_config_filename(project_name), "a") as file:
-        file.write(
-            f"""
+        file.write(f"""
 add_plugin(\"ELFSelector\")
 add_plugin(\"FunctionMonitor\")
 add_plugin(\"FunctionLog\")
@@ -562,8 +561,7 @@ pluginsConfig.ExportELF = {{
 }}
 
 table.insert(pluginsConfig.HostFiles.baseDirs, "{input_files}")
-"""
-        )
+""")
 
     patch_s2e_project(project_name)
     campaign.save()

@@ -18,7 +18,7 @@ in a comment on the issue.
 ## Development Environment
 
 BinRec and its dependencies are built for and run on Ubuntu 20.04.
-BinRec is primarily written in Python 3.9 and LLVM-flavored C++.
+BinRec is primarily written in Python 3.11 and LLVM-flavored C++.
 While we do not prescribe or maintain an environment a specific IDE /
 code editor, VScode is a good IDE to start with for newcomers
 as it provides decent support for both the Python and C++ portions of BinRec.

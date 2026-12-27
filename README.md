@@ -10,18 +10,22 @@ of the framework, see the original research
 
 ## Key Dependencies and Environment
 
-Binrec has been developed for and tested against the following
-environments and major dependencies:
+BinRec uses the following tools. The Linux versions listed here are the
+original build targets for S2E.
 
 - Ubuntu 20.04.03 or Debian 11.3
 - LLVM (Clang): 14
-- Python 3.9
+- Python 3.11 with development headers and virtual environment support
 - s2e-env @4bd6a45
 
 The limiting factor for both Linux environment and LLVM is s2e,
 which supports Ubuntu 20.04 LTS at a maximum.
 
 ## Installing BinRec
+
+Install Python 3.11 and its development headers before running the build.
+The default Python on the original Linux targets is too old. Use Pipenv
+2026.14.2 to match CI.
 
 1. BinRec uses [just](https://github.com/casey/just#installation) to automate
 various tasks including building BinRec. The first step in building BinRec is
