@@ -16,7 +16,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "bugs": {
     "url": "https://github.com/trailofbits/binrec-prerelease/issues"
   },
